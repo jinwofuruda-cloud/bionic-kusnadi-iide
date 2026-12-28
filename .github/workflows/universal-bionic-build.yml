@@ -89,7 +89,7 @@ jobs:
             --repo-url "$REPO_URL"
 
       - name: Upload Stage 0 .deb artifact (${{ matrix.arch }})
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: debs-base-${{ matrix.arch }}
           path: output/*.deb
@@ -159,7 +159,7 @@ jobs:
             --repo-url "$REPO_URL"
 
       - name: Upload Shard .deb artifact (${{ matrix.arch }}-${{ matrix.shard.name }})
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: debs-shard-${{ matrix.arch }}-${{ matrix.shard.name }}
           path: output/*.deb
@@ -237,7 +237,7 @@ jobs:
           ls -lh release-assets/
 
       - name: Upload merged GitHub Actions Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: universal-bionic-${{ inputs.target_package }}-${{ inputs.build_tier }}
           path: release-assets/*
